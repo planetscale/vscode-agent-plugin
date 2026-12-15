@@ -1,12 +1,14 @@
 # Agent Plugin for VS Code and Copilot CLI
 
-Agent plugin that bundles the [PlanetScale MCP server](https://planetscale.com/docs/connect/mcp) and [Database Skills](https://db-skills.com/) for GitHub Copilot. Works with both **VS Code** and the **Copilot CLI**.
+Agent plugin that bundles the [PlanetScale MCP server](https://planetscale.com/docs/connect/mcp), [Database Skills](https://db-skills.com/) and [PlanetScale Skills](https://github.com/planetscale/skills) for GitHub Copilot. Works with both **VS Code** and the **Copilot CLI**.
 
 ## What's included
 
 **MCP Server** — Authenticated access to your PlanetScale organizations, databases, branches, schema, and Insights data. No local setup required.
 
 **Database Skills** — Expert knowledge for MySQL, PostgreSQL, Vitess, and Postgres sharding (Neki), loaded on-demand into Copilot's context.
+
+**PlanetScale Skills** — Guidance for operating PlanetScale itself: safety reviews, approval rules, the `pscale` CLI, Query Insights and the MCP server.
 
 ## Install
 
@@ -45,11 +47,11 @@ See [Installing plugins](https://docs.github.com/en/copilot/how-tos/copilot-cli/
 
 ### Verify it loaded
 
-- **Skills**: Open the Chat view and select the gear icon > **Configure Skills** — you should see `mysql`, `postgres`, `vitess`, and `neki` listed
+- **Skills**: Open the Chat view and select the gear icon > **Configure Skills** — you should see `mysql`, `postgres`, `vitess`, and `neki` listed, along with the `planetscale-*` skills
 - **MCP**: Check the MCP server list to confirm the `planetscale` server is connected
 
 ## Skills source and sync
 
-Skills are sourced from the [planetscale/database-skills](https://github.com/planetscale/database-skills) repository. A copy lives in `skills/` for install compatibility, and a Git submodule at `database-skills/` tracks the upstream.
+Skills are sourced from the [planetscale/database-skills](https://github.com/planetscale/database-skills) and [planetscale/skills](https://github.com/planetscale/skills) repositories. A copy lives in `skills/` for install compatibility, and Git submodules at `database-skills/` and `planetscale-skills/` track the upstreams.
 
-GitHub Actions runs `.github/workflows/update-skills.yml` weekly (with manual `workflow_dispatch` support). When the upstream has new commits, the workflow copies the latest skills into `skills/` and opens a PR.
+GitHub Actions runs `.github/workflows/update-skills.yml` weekly (with manual `workflow_dispatch` support). When either upstream has new commits, the workflow copies the latest skills into `skills/` and opens a PR.

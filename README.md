@@ -54,4 +54,8 @@ See [Installing plugins](https://docs.github.com/en/copilot/how-tos/copilot-cli/
 
 Skills are sourced from the [planetscale/database-skills](https://github.com/planetscale/database-skills) and [planetscale/skills](https://github.com/planetscale/skills) repositories. A copy lives in `skills/` for install compatibility, and Git submodules at `database-skills/` and `planetscale-skills/` track the upstreams.
 
-GitHub Actions runs `.github/workflows/update-skills.yml` weekly (with manual `workflow_dispatch` support). When either upstream has new commits, the workflow copies the latest skills into `skills/` and opens a PR.
+### Weekly updates
+
+The [shared workflow](https://github.com/planetscale/skills/actions/workflows/sync-plugins.yml) checks both upstream repositories every Monday at 09:00 UTC. It opens or refreshes one PR containing the updated skills, MCP configuration, changelog and patch version when something changes. Make skill edits upstream.
+
+On merge, Release Please tags the change and the release workflow uploads the plugin archive.

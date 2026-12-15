@@ -95,8 +95,8 @@ jobs:
           base: main
           branch: chore/update-skills-submodules
           delete-branch: true
-          title: "chore: update skills submodules"
-          commit-message: "chore: update skills submodules"
+          title: "fix(skills): update skills submodules"
+          commit-message: "fix(skills): update skills submodules"
           body: |
             This automated PR updates the skills submodules to the latest `main` commits.
 

@@ -7,10 +7,6 @@ workflows:
         - 'actions/checkout@v4.4.0'
         - 'actions/create-github-app-token@v3.4.0'
         - 'googleapis/release-please-action@v4.4.1'
-    '.github/workflows/update-skills.yml':
-        - 'actions/checkout@v4.4.0'
-        - 'actions/create-github-app-token@v3.4.0'
-        - 'peter-evans/create-pull-request@v7.0.11'
 dependencies:
     'actions/checkout@v4.4.0':
         ref: 'v4.4.0'
@@ -27,8 +23,3 @@ dependencies:
         commit: 'sha1-5c625bfb5d1ff62eadeeb3772007f7f66fdcf071'
         owner_id: 16785467
         repo_id: 262236530
-    'peter-evans/create-pull-request@v7.0.11':
-        ref: 'v7.0.11'
-        commit: 'sha1-22a9089034f40e5a961c8808d113e2c98fb63676'
-        owner_id: 18365890
-        repo_id: 197176365

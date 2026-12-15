@@ -27,17 +27,36 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
 
+      - name: Keep a weekly release as the only release PR
+        id: weekly
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main" > "$RUNNER_TEMP/pulls.json"
+          pending=$(jq --arg repo "$GITHUB_REPOSITORY" 'any(.[][];
+            .head.repo.full_name == $repo and (.head.ref | startswith("release-v")) and
+            any(.labels[]; .name == "autorelease: pending"))' "$RUNNER_TEMP/pulls.json")
+          echo "pending=$pending" >> "$GITHUB_OUTPUT"
+
       - uses: googleapis/release-please-action@v4.4.1
         id: release
         with:
           token: ${{ steps.app-token.outputs.token }}
+          skip-github-pull-request: ${{ steps.weekly.outputs.pending }}
 
       - uses: actions/checkout@v4.4.0
         if: ${{ steps.release.outputs.release_created }}
+        with:
+          ref: ${{ steps.release.outputs.sha }}
 
       - name: Create archive
         if: ${{ steps.release.outputs.release_created }}
+        env:
+          TAG: ${{ steps.release.outputs.tag_name }}
         run: |
+          for file in plugin.json .github/plugin/plugin.json; do
+            jq -e --arg tag "$TAG" '("v" + .version) == $tag' "$file"
+          done
           tar -czvf planetscale-vscode-agent-plugin.tar.gz \
             plugin.json \
             .github/plugin/plugin.json \
@@ -48,4 +67,5 @@ jobs:
         if: ${{ steps.release.outputs.release_created }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload ${{ steps.release.outputs.tag_name }} planetscale-vscode-agent-plugin.tar.gz
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: gh release upload "$TAG" planetscale-vscode-agent-plugin.tar.gz

@@ -54,4 +54,8 @@ See [Installing plugins](https://docs.github.com/en/copilot/how-tos/copilot-cli/
 
 Skills are sourced from the [planetscale/database-skills](https://github.com/planetscale/database-skills) and [planetscale/skills](https://github.com/planetscale/skills) repositories. A copy lives in `skills/` for install compatibility, and Git submodules at `database-skills/` and `planetscale-skills/` track the upstreams.
 
-GitHub Actions runs `.github/workflows/update-skills.yml` weekly (with manual `workflow_dispatch` support). When either upstream has new commits, the workflow copies the latest skills into `skills/` and opens a PR.
+[Update Skills](.github/workflows/update-skills.yml) runs Mondays at 09:00 UTC and can also run manually on `main`. If the upstream commits and bundled skills are unchanged, it does nothing.
+
+When skills change, the workflow opens or updates one patch release PR with the submodule pins, bundled skills, both plugin manifests, Release Please manifest and changelog. If another release is pending, finish it first and rerun Update Skills.
+
+Keep the generated release title, notes and `autorelease: pending` label intact. On merge, [Release](.github/workflows/release.yml) uses Release Please to tag the merge commit and publish the plugin archive from that tag. Other plugin changes still use the regular Release Please flow.
